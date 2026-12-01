@@ -1,0 +1,802 @@
+:root{
+    --blue: #6c8fd8;
+    --grey: #8891a3;
+    --black: #06070a;
+    --navy: #0d1830;
+    --navy-deep: #070b14;
+    --navy-line: #1f3159;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', -apple-system, sans-serif;
+    text-decoration: none;
+    scroll-behavior: smooth;
+    list-style: none;
+}
+
+header{
+    position: fixed;
+    top: 1rem;
+    left: 50%;
+    transform: translate(-50%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5rem;
+    background-color: rgba(0,0,0, 0.8);
+    backdrop-filter: blur(8px);
+    color: white;
+    padding: 0.5rem 1.5rem;
+    border-radius: 3rem;
+    z-index: 1000;
+
+}
+
+.logo{
+    font-family: "Helvetica";
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.05em;
+    color: white;
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+    text-wrap: nowrap;
+    transition: 0.3s ease-in-out;
+}
+.logo-tag{
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 500;
+    color: var(--blue);
+}
+.logo:hover{
+    transform: scale(1.06);
+}
+.logo:hover .logo-tag{
+    color: var(--grey);
+}
+.nav-links{
+    display: flex;
+    gap: 2rem;
+
+}
+li a{
+    position: relative;
+    color: white;
+    font-weight: 300;
+}
+li a::before{
+    position: absolute;
+    content: '';
+    width: 0;
+    left: 0;
+    height: 5px;
+    top: 25px;
+    border-radius: 1rem;
+    transition: 0.3s ease-in-out;
+    background: cornflowerblue;
+}
+li a:hover::before{
+    width: 100%;
+}
+#menu-icon{
+    font-size: 2rem;
+    display: none;
+    cursor: pointer;
+}
+
+/* ===== Base page setup ===== */
+
+body{
+    background: var(--black);
+    color: #eef1f5;
+    overflow-x: hidden;
+    position: relative;
+}
+
+header, main{
+    position: relative;
+    z-index: 1;
+}
+
+main{
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+    padding: 10rem 8vw 6rem;
+}
+
+main > section:not(.about){
+    border-radius: 1.6rem;
+    padding: 3rem 3rem;
+    border: 1px solid rgba(255,255,255,0.04);
+}
+
+.skills{
+    background: var(--navy);
+}
+
+.projects{
+    background: #0a0b10;
+}
+
+.contacts{
+    background: var(--navy);
+}
+
+.eyebrow{
+    color: #b7c0d4;
+    font-size: 0.95rem;
+    font-weight: 400;
+    margin-bottom: 0.6rem;
+}
+
+h1, h2, h3{
+    font-weight: 600;
+    letter-spacing: -0.01em;
+}
+
+/* ===== About (hero) ===== */
+
+.about{
+    min-height: 82vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+    padding-bottom: 3rem;
+}
+
+.about-inner{
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    align-items: center;
+    gap: 4.5rem;
+}
+
+.about-name{
+    font-size: clamp(2.6rem, 6vw, 4.6rem);
+    font-weight: 700;
+    text-transform: uppercase;
+    line-height: 0.98;
+    letter-spacing: -0.02em;
+    color: #f5f6f8;
+    margin-bottom: 1.4rem;
+}
+
+.role{
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 500;
+    letter-spacing: 0.18em;
+    color: #b7c0d4;
+    margin-bottom: 1.6rem;
+}
+
+.about-desc{
+    max-width: 46ch;
+    line-height: 1.8;
+    color: #d9dee7;
+    font-weight: 300;
+    margin-bottom: 2.2rem;
+}
+
+.about-actions{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+/* visit yung project ko*/
+.btn-primary,
+.btn-secondary{
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    padding: 0.95rem 1.7rem;
+    border-radius: 0.6rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: transform 0.2s ease-in-out, border-color 0.2s ease-in-out;
+}
+
+/* visit yung project ko*/
+.btn-primary{
+    color: #0a0a0c;
+    background: mintcream;
+}
+
+.btn-primary:hover{
+}
+
+.btn-secondary{
+    color: #eef1f5;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.22);
+}
+
+.btn-secondary:hover{
+    border-color: cornflowerblue;
+}
+
+.about-photo{
+    transition: transform 0.25s ease-out;
+    will-change: transform;
+}
+
+.photo-frame{
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 5;
+    border-radius: 0.9rem;
+    overflow: hidden;
+    background: #1b1f28;
+    border: 1px solid rgba(255,255,255,0.08);
+}
+
+.photo-frame img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.photo-frame::after{
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(255,255,255,0.5) 1px, transparent 1px);
+    background-size: 5px 5px;
+    mix-blend-mode: overlay;
+    opacity: 0.35;
+    pointer-events: none;
+}
+
+.photo-fallback{
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    font-size: 5.5rem;
+    color: #4a5568;
+    z-index: -1;
+}
+
+
+/* ===== Skills ===== */
+
+.skills h2, .projects h2, .contacts h2{
+    font-size: 2.1rem;
+    margin-bottom: 2.2rem;
+}
+
+.filters{
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-bottom: 1.8rem;
+}
+
+.filters button{
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: #d9dee7;
+    background: var(--navy-deep);
+    border: 1px solid var(--navy-line);
+    border-radius: 3rem;
+    padding: 0.5rem 1.3rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease-in-out, background 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.filters button:hover{
+    border-color: cornflowerblue;
+}
+
+.filters button.active{
+    background: cornflowerblue;
+    border-color: cornflowerblue;
+    color: #06070a;
+}
+
+.filters button:focus-visible{
+    outline: 2px solid cornflowerblue;
+    outline-offset: 3px;
+}
+
+.skills-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 1.5rem;
+}
+
+.skill-card{
+    background: var(--navy-deep);
+    border: 1px solid var(--navy-line);
+    border-radius: 1.2rem;
+    padding: 1.6rem;
+    transition: border-color 0.3s ease-in-out;
+}
+
+.skill-card:hover{
+    border-color: cornflowerblue;
+}
+
+.skill-card h3{
+    font-size: 1.05rem;
+    font-weight: 500;
+}
+
+.bar{
+    height: 8px;
+    background: var(--navy-line);
+    border-radius: 1rem;
+    margin: 1rem 0 0.6rem;
+    overflow: hidden;
+}
+
+.bar span{
+    display: block;
+    height: 100%;
+    width: 0;
+    background: cornflowerblue;
+    border-radius: 1rem;
+    transition: width 0.6s ease-out;
+}
+
+.skill-card small{
+    font-size: 0.82rem;
+    color: #b7c0d4;
+    font-weight: 300;
+}
+
+
+/* ===== Responsive ===== */
+
+@media (max-width: 900px){
+    .nav-links{
+        display: none;
+    }
+    #menu-icon{
+        display: block;
+    }
+    .nav-links.open{
+        display: flex;
+        flex-direction: column;
+        position: fixed;
+        top: 4.2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        background: rgba(0,0,0,0.92);
+        backdrop-filter: blur(8px);
+        padding: 1.2rem 2rem;
+        border-radius: 1.2rem;
+        gap: 1rem;
+        text-align: center;
+    }
+    header{
+        gap: 2rem;
+    }
+    .about{
+        min-height: auto;
+        padding-top: 1rem;
+    }
+    .about-inner{
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 2.5rem;
+    }
+    .about-actions{
+        justify-content: center;
+    }
+    .about-desc{
+        margin: 0 auto 2.2rem;
+    }
+    .about-photo{
+        order: -1;
+        max-width: 320px;
+        margin: 0 auto;
+    }
+    main > section:not(.about){
+        padding: 2.2rem 1.8rem;
+    }
+}
+
+@media (prefers-reduced-motion: reduce){
+    .bar span, .about-photo, .cursor-glow{
+        transition: none !important;
+        transform: none !important;
+    }
+    .cursor-glow{
+        display: none;
+    }
+}
+
+@media (max-width: 560px){
+    main{
+        padding: 9rem 6vw 4rem;
+    }
+    .about-name{
+        font-size: 2.4rem;
+    }
+    .skills-grid{
+        grid-template-columns: 1fr;
+    }
+}
+
+
+/* ===== Contacts Styling ===== */
+
+.contact-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1.2rem;
+    margin-top: 1.5rem;
+}
+
+.contact-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 1rem;
+    color: #eef1f5;
+    font-size: 1.05rem;
+    width: fit-content;
+    transition: 0.3s ease-in-out;
+}
+
+.contact-item i {
+    font-size: 1.4rem;
+    color: cornflowerblue;
+}
+
+.contact-item:hover {
+    color: cornflowerblue;
+}
+
+/* ===== Projects ===== */
+
+.projects-grid{
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1.5rem;
+}
+
+.project-card{
+    display: flex;
+    gap: 1.2rem;
+    align-items: flex-start;
+    background: #101d3b;
+    border: 1px solid #1f3159;
+    border-radius: 1.2rem;
+    padding: 1.8rem;
+    color: inherit;
+    transition: border-color 0.25s ease-in-out, transform 0.25s ease-out;
+}
+
+.project-card:hover{
+    border-color: cornflowerblue;
+}
+
+.project-icon{
+    flex-shrink: 0;
+    width: 3rem;
+    height: 3rem;
+    border-radius: 0.9rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3rem;
+    color: #ffffff;
+    background: cornflowerblue;
+}
+
+.project-info h3{
+    font-size: 1.1rem;
+    margin-bottom: 0.4rem;
+    color: #eef1f5;
+}
+
+.project-info p{
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: #b7c0d4;
+    font-weight: 300;
+    margin-bottom: 0.8rem;
+}
+
+.project-link{
+    font-size: 0.85rem;
+    font-weight: 500;
+    color: cornflowerblue;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    transition: gap 0.2s ease-in-out;
+}
+
+.project-card:hover .project-link{
+    gap: 0.7rem;
+}
+
+
+
+@media (max-width: 620px){
+    .form-page{
+        padding-top: 8rem;
+        max-width: 92vw;
+    }
+    .form-card{
+        padding: 2rem 1.5rem;
+    }
+    .field-row{
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ===== PASTE THIS AT THE VERY END OF style.css ===== */
+
+/* theme button in the header */
+.theme-btn{
+    font-family: inherit;
+    font-size: 0.8rem;
+    color: white;
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 2rem;
+    padding: 0.3rem 0.9rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease-in-out;
+}
+.theme-btn:hover{
+    border-color: cornflowerblue;
+}
+
+/* greeting + typing text in the about section */
+.greeting{
+    color: cornflowerblue;
+    font-size: 0.95rem;
+    margin-bottom: 0.8rem;
+}
+.typing{
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: #b7c0d4;
+    min-height: 1.4em;
+    margin-bottom: 1.2rem;
+}
+
+/* project cards made by JavaScript */
+.project-list{
+    margin-top: 1.5rem;
+}
+.card{
+    background: #101d3b;
+    border: 1px solid #1f3159;
+    border-radius: 1.2rem;
+    padding: 1.6rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    transition: border-color 0.25s ease-in-out;
+}
+.card:hover{
+    border-color: cornflowerblue;
+}
+.card p{
+    color: #b7c0d4;
+    font-weight: 300;
+    line-height: 1.6;
+    font-size: 0.9rem;
+}
+.card small{
+    color: cornflowerblue;
+}
+.like{
+    align-self: flex-start;
+    margin-top: 0.4rem;
+    font-family: inherit;
+    font-size: 0.85rem;
+    color: #eef1f5;
+    background: var(--navy-deep);
+    border: 1px solid var(--navy-line);
+    border-radius: 2rem;
+    padding: 0.4rem 1rem;
+    cursor: pointer;
+    transition: border-color 0.2s ease-in-out;
+}
+.like:hover{
+    border-color: cornflowerblue;
+}
+
+/* contact form */
+.contact-form{
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+    max-width: 60ch;
+    margin-top: 2rem;
+}
+.contact-form input,
+.contact-form textarea{
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #eef1f5;
+    background: var(--navy-deep);
+    border: 1px solid var(--navy-line);
+    border-radius: 0.8rem;
+    padding: 0.8rem 1rem;
+    resize: vertical;
+}
+.contact-form input:focus,
+.contact-form textarea:focus{
+    outline: none;
+    border-color: cornflowerblue;
+}
+.contact-form button{
+    align-self: flex-start;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+#status.ok{ color: #6fd39a; }
+#status.error, .error{ color: #ff8a8a; }
+
+.messages-title{
+    margin-top: 2.2rem;
+    margin-bottom: 0.8rem;
+}
+.message-list{
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+    max-width: 60ch;
+}
+.message-list li{
+    background: var(--navy-deep);
+    border: 1px solid var(--navy-line);
+    border-radius: 0.8rem;
+    padding: 0.7rem 1rem;
+    color: #d9dee7;
+    font-size: 0.9rem;
+    font-weight: 300;
+}
+
+/* light theme (the site is dark by default) */
+body.light{
+    background: #f3f5fa;
+    color: #14181f;
+}
+/* Text Colors */
+body.light .about-name {
+    color: #14181f;
+}
+
+body.light .about-desc,
+body.light .role,
+body.light .eyebrow,
+body.light .section-note,
+body.light .typing,
+body.light .card p,
+body.light .project-info h3,
+body.light .project-info p {
+    color: #3b4457;
+}
+
+/* Section Backgrounds */
+body.light .skills,
+body.light .contacts {
+    background: #dfe6f6;
+}
+
+body.light .projects {
+    background: #e9edf7;
+}
+
+/* Cards & List Items */
+body.light .skill-card,
+body.light .card,
+body.light .project-card,
+body.light .contact-item,
+body.light .message-list li {
+    background: #ffffff;
+    color: #14181f;
+}
+
+/* Buttons & Filters */
+body.light .filters button,
+body.light .like {
+    background: #ffffff;
+    color: #14181f;
+}
+
+body.light .filters button.active {
+    background: cornflowerblue;
+    color: #06070a;
+}
+
+body.light .btn-primary {
+    background: #14181f;
+    color: #ffffff;
+}
+
+body.light .btn-secondary {
+    color: #14181f;
+    border-color: rgba(0, 0, 0, 0.3);
+}
+
+/* Forms */
+body.light .contact-form input,
+body.light .contact-form textarea {
+    background: #ffffff;
+    color: #14181f;
+}
+
+/* ===== MOBILE FIXES ===== */
+
+/* nav links won't hide headings behind the fixed header */
+section{ scroll-margin-top: 6rem; }
+
+/* cards never get wider than the screen */
+.skills-grid,
+.projects-grid{
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+/* long email can wrap instead of overflowing */
+.contact-item span{ overflow-wrap: anywhere; }
+
+/* 16px stops iPhones from zooming in when you tap an input */
+.contact-form input,
+.contact-form textarea{ font-size: 1rem; }
+
+@media (max-width: 900px){
+    header{
+        width: calc(100% - 2rem);
+        justify-content: space-between;
+        gap: 1rem;
+        padding: 0.6rem 1.2rem;
+    }
+    #menu-icon{ font-size: 1.5rem; }
+    .theme-btn{ margin-left: auto; }
+    .nav-links.open{ width: calc(100% - 2rem); }
+}
+
+@media (max-width: 560px){
+    main{
+        padding: 6.5rem 5vw 3rem;
+        gap: 1.5rem;
+    }
+    main > section:not(.about){
+        padding: 1.6rem 1.2rem;
+        border-radius: 1.2rem;
+    }
+    .about{ padding-bottom: 1rem; }
+    .about-photo{ max-width: 240px; }
+    .about-name{ font-size: 2.2rem; }
+
+    .about-actions{
+        flex-direction: column;
+        align-items: stretch;
+    }
+    .btn-primary,
+    .btn-secondary{ justify-content: center; }
+
+    .skills h2, .projects h2, .contacts h2{
+        font-size: 1.7rem;
+        margin-bottom: 1.4rem;
+    }
+    .skill-card, .card, .project-card{ padding: 1.2rem; }
+
+    .contact-form, .message-list{ max-width: 100%; }
+    .contact-form button{ align-self: stretch; }
+
+    footer{
+        padding: 1.5rem 5vw;
+        text-align: center;
+    }
+}
